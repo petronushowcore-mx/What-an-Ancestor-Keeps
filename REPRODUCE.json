@@ -1,0 +1,4 @@
+{
+ "environment": {"python": "3.14.4", "packages": {}, "external": {"Lean": "4.36.0-rc2"}},
+ "build": "python -B harness/verify.py"
+}

@@ -1,0 +1,608 @@
+{
+  "paper": "what-an-ancestor-keeps.md",
+  "reading": "Each record joins one statement or one section of the paper to the names of model.py that express it and to the checks of verify.py that test it. Definitions, propositions, theorems and corollaries stand here in the order of the paper. The last record is about the runners of the checks and of the breaks and names nothing of the model. Every function of model.py whose name does not begin with an underscore stands in one record at least, except the helpers that the last check lists. 'covers' names the finite range that was enumerated. 'leaves' names what the enumeration does not establish.",
+  "claims": [
+    {
+      "statement": "Section 2",
+      "says": "Loads, charges and capacities are amounts in one unit. In another unit every load is another number, and every verdict, every number of carriers and every number of heirs stays the same.",
+      "model": [
+        "holding_ceiling",
+        "Ledger.open_first",
+        "Ledger.charge",
+        "Ledger.hand_over",
+        "Ledger.trial",
+        "Ledger.account",
+        "relief",
+        "line_holding",
+        "stock_terms",
+        "least_line",
+        "is_shelter",
+        "no_dead_end",
+        "generation_price",
+        "share_line_endless",
+        "resting_load",
+        "share_line_carriers",
+        "latest_closing",
+        "whole_line_carriers",
+        "share_line_bound",
+        "unit_line_carriers",
+        "kinds_endless",
+        "kinds_shelter",
+        "weighted_bound",
+        "shown_heirs",
+        "sustained_heirs",
+        "kin_field",
+        "division_verdict",
+        "division_endless_if_all_open",
+        "kin_accounts",
+        "interval_verdict",
+        "opposite_settings",
+        "handover_answers"
+      ],
+      "checks": [
+        "answers_do_not_depend_on_the_unit_in_which_load_is_counted"
+      ],
+      "covers": "72 plans with loads in whole numbers, each counted once more with a third of every load, as in a unit three times as large, for every function of model.py that takes a load, the handovers of Proposition 16 included and the rules of the other examples aside. Shares, weights and numbers of heirs are no loads and stay as they are.",
+      "leaves": "Which unit fits a real load. And the unit of holding, which belongs to the declaration of a gate and is tried with Definition 5."
+    },
+    {
+      "statement": "Definition 1",
+      "says": "A field is a set of finite words that contains the empty word and every beginning of its members. Every step has a non-negative holding and a finite set of sites that is not empty.",
+      "model": [
+        "Field"
+      ],
+      "checks": [
+        "field_takes_exactly_what_its_definition_allows"
+      ],
+      "covers": "One field in order and four that are not, with the empty word as a step, without a site, with a negative holding and without the beginning of a word. And a step that is written into a field afterwards, which raises an error.",
+      "leaves": "Whether a set of sites is finite. The constructor reads it to its end, so an endless one is not refused and the reading does not end."
+    },
+    {
+      "statement": "Definition 2",
+      "says": "The potential of a trajectory is the holding of its longest beginning, finite or not, all of whose finite beginnings are words of the field. The best potential is the least number that no word of the field exceeds in holding, and it is infinite where there is no such number.",
+      "model": [
+        "Field.trajectory_potential"
+      ],
+      "checks": [
+        "plan_stops_at_its_first_refused_step"
+      ],
+      "covers": "Three plans in one graph, one admitted, one refused on the way and one refused at once.",
+      "leaves": "Infinite trajectories. The best potential is tried with Proposition 1."
+    },
+    {
+      "statement": "Definition 3",
+      "says": "The bundle potential at a level above zero is the least number of declared sites whose loss ends every finite continuation that reaches the level. It is infinite when no finite number of losses does this.",
+      "model": [
+        "Field.closure_number",
+        "Field.reservoir"
+      ],
+      "checks": [
+        "closure_number_is_the_least_closing_set_of_the_words_that_hold_the_level"
+      ],
+      "covers": "All 1024 graphs whose edges go forward in an order of four states, with every set of entries, levels 1 to 5, and 619 fields of three roads whose steps may share two sites, as some do in 609 of them, and hold one, a half or nothing, at levels of a half, two thirds, one and three halves. Each against a search through the sets of sites in the order of their size, and the words are read from the graph or from the declared steps and not from the model. The words that hold the level, each cut where it does so first, are compared as well.",
+      "leaves": "Whether the declared sites are the right ones for a system. And the count for whole tails, where a beginning counts for nothing, which the model does not make."
+    },
+    {
+      "statement": "Proposition 1",
+      "says": "The profile does not rise with the level and gives the best trajectory potential. The closure number lies between the number of disjoint continuations that reach the level and the number of first steps that lead to it, and may exceed the former. When continuations that begin with different steps never share a site it equals the latter. Where every step holds one and every word has finitely many next steps, its least value is the least number of sites whose loss leaves no endless trajectory. In a finite graph whose steps hold one and whose sites are the states entered this value is reached one level above the number of states.",
+      "model": [
+        "best_from_profile",
+        "Field.disjoint_number",
+        "Field.support",
+        "with_own_sites",
+        "telling_level",
+        "three_in_order"
+      ],
+      "checks": [
+        "best_potential_is_the_last_level_with_a_closure",
+        "closure_number_does_not_rise_and_lies_between_the_exact_numbers_of_disjoint_ways_and_open_steps",
+        "example_of_three_states_is_as_the_text_says",
+        "own_sites_change_no_word_and_leave_only_the_open_steps",
+        "telling_level_is_the_first_at_which_every_finite_graph_has_settled"
+      ],
+      "covers": "The same 1024 graphs, with equal holdings for the separate ways and the open steps at levels 1 to 4, and with unequal ones for the best potential and for own sites, where no site may be used behind two different first steps. The 619 fields whose steps may share sites, for the separate ways and the open steps at levels 1 and 3/2. The example of the three states, with beginnings and with whole tails. For the last clause every graph on three states with three kinds of entry, 1536 of them, against a search for cycles, and a chain without a loop, entered from outside, for every number of states from one to six.",
+      "leaves": "Infinite fields, for which the text gives the proof."
+    },
+    {
+      "statement": "Proposition 2",
+      "says": "The potential of a trajectory ends at the first refused step, is spent along its own path, and is not determined by any finite admitted beginning. When no admitted word charges the one carrier above its capacity and every step is charged at least a fixed multiple, above zero, of what it holds, it is bounded by the remaining capacity over this multiple.",
+      "model": [
+        "Field.trajectory_potential",
+        "forked_after",
+        "holding_ceiling"
+      ],
+      "checks": [
+        "potential_is_spent_along_its_own_trajectory",
+        "ceiling_is_what_the_free_capacity_of_one_carrier_buys",
+        "same_beginning_different_potential"
+      ],
+      "covers": "Every beginning, the empty one and the whole word included, of every word of the 1024 graphs that has at least one step, twelve settings of capacity, opening load and floor with whole and half units of holding, six forks.",
+      "leaves": "Any measurement of holding on a real carrier."
+    },
+    {
+      "statement": "Theorem 3",
+      "says": "The list of trajectory potentials does not determine the profile, and the profile does not determine the list. Equal lists and supports admit different closure numbers, equal profiles admit different lists, one equal closure number at a level admits different best potentials.",
+      "model": [
+        "Field.potentials",
+        "roads",
+        "roads_with_dead_end",
+        "one_road"
+      ],
+      "checks": [
+        "list_of_potentials_has_one_entry_for_every_word_that_cannot_go_on",
+        "equal_lists_and_supports_different_closure",
+        "equal_profiles_different_lists",
+        "equal_closure_at_a_level_different_best"
+      ],
+      "covers": "The list in the empty field and in the 1024 graphs with unequal holdings, against the words that cannot go on. The witnesses of the proof, the first for 2, 3 and 5 roads, the second at every level at which one of the two profiles could change.",
+      "leaves": "Nothing beyond the witnesses. A separation needs no more."
+    },
+    {
+      "statement": "Proposition 4",
+      "says": "On a field that stays the same, along a realised path, the closure number of the level that remains can fall at a choice and rise past a bridge, by any amount, while the potential of the path is only spent.",
+      "model": [
+        "bridge_then_roads",
+        "roads"
+      ],
+      "checks": [
+        "closure_falls_at_a_choice_and_rises_past_a_bridge"
+      ],
+      "covers": "Each witness with two and with four roads.",
+      "leaves": "Other numbers of roads, for which the proof is the same. And how often either happens in a given system."
+    },
+    {
+      "statement": "Definition 4",
+      "says": "Every step holds at least a fixed amount above zero, and a breadth is a whole number of at least one. Every history sustains a level that is not above zero. It sustains a level above zero at a breadth when at least that many of its next steps lead to histories that sustain what is left at the same breadth.",
+      "model": [
+        "Field.sustained"
+      ],
+      "checks": [],
+      "covers": "The recursion is the definition itself. Theorem 5 compares it with the game of losses.",
+      "leaves": "Fields without a least holding, for which the recursion need not end."
+    },
+    {
+      "statement": "Theorem 5",
+      "says": "When every step holds at least a fixed amount above zero, a history sustains a level at a breadth exactly when the walker can hold to it although up to one less than this breadth of the open steps is lost before every step. This implies a closure number of at least the breadth when different next steps never share a site, and otherwise it need not. For every number of at least two there is a field with this closure number at level two in which not even breadth two is sustained.",
+      "model": [
+        "Field.sustained",
+        "one_door_two_names",
+        "wide_then_narrow"
+      ],
+      "checks": [
+        "sustained_is_the_value_of_the_loss_game",
+        "sustained_breadth_gives_closure_with_separate_doors_and_not_with_one_door",
+        "closure_does_not_give_sustained"
+      ],
+      "covers": "The game played out on all 1024 graphs with up to two losses before every step, for levels 1 to 3 when every step holds one and for levels 2, 4 and 5 with unequal holdings. And on 619 fields of three roads whose steps use up to three sites, for levels 1 and 3/2 with up to three losses. Where the walker wins in a graph with equal holdings at levels 1 to 3 against one or two losses, the closure number is held against the breadth. One door under two names. And first steps with one further step each, for two, three and six of them.",
+      "leaves": "Losses that strike elsewhere than at the open steps."
+    },
+    {
+      "statement": "Definition 5",
+      "says": "A level above zero and a whole breadth of at least one are declared before the field is read, and the holding and the sites of a step do not depend on what else the field contains. The shown gate admits a first step when what is left of the level still has at least the declared closure number, or when nothing of the level is left. The sustained gate asks instead that the history after the step sustains what is left of the level at the declared breadth. The declaration says which of the two is meant. When every holding and the level are counted in another unit, the gates admit the same steps.",
+      "model": [
+        "Field.gate"
+      ],
+      "checks": [
+        "gate_asks_for_the_breadth_of_what_is_left",
+        "gate_and_recursion_refuse_what_nobody_can_declare_and_take_a_great_breadth",
+        "answers_do_not_depend_on_the_unit_in_which_holding_is_counted"
+      ],
+      "covers": "All 1024 graphs with equal holdings at levels 1 to 3 and with unequal holdings at levels 3, 5 and 7, for breadths 2 and 3, 256 fields of one step with three steps behind it that use up to two sites in common, for the same breadths, and one step that completes the level at a breadth of a million. Levels and breadths that nobody can declare, among them what is no number, written in two ways, and what has no end, for both gates, in an empty field as well, and the breadths for the recursion of Definition 4. And a breadth of 10 to the power of 28, written as a decimal number, which can be declared. Every seventh of the graphs with unequal holdings once more with holdings and levels a third as great, for the list, the best potential, the closure number, the separate ways, the open steps, the walks with a renewed level at breadth 1, both gates and the sustained breadth at breadths 1 to 3.",
+      "leaves": "The enumeration of the masks at breadth one and of the masks of the sustained gate, which stands with Proposition 6. Whether a declaration was made without a look at the field. And the gate for whole tails, which the model does not have."
+    },
+    {
+      "statement": "Proposition 6",
+      "says": "The gate at breadth one is the support. At greater breadth it returns a mask that neither ranks its members nor always contains the first step of the strongest trajectory. Where the best potential is above zero and a word holds it, breadth one and this potential as level return exactly the first steps of such words, and for whole holdings under a known ceiling halving the range finds that level. Level one does the same when holding is counted in parts of the best potential. And a mask at a level that was fixed beforehand can tell the strongest step to somebody who knows that the roads end, which steps lead to the same road and what each of them holds, as Section 5 says after the proposition. While the level is spent, the mask of the sustained gate after an admitted step has at least as many members as the breadth asks for, until nothing of the level is left. The shown mask can be empty before that. When the level is renewed, every step holds at least one fixed amount above zero, and the best potential is finite and not below the level, every walk comes to an empty mask. It takes at most one step more than the number of times that this amount fits between the level and the best potential. If a step was admitted before, all of the level but this step is still open.",
+      "model": [
+        "Field.gate",
+        "Field.renewed_walks",
+        "renewed_steps_bound",
+        "mirrored_pair",
+        "entrances_to_two_roads",
+        "one_strong_many_middle",
+        "strongest_level",
+        "step_then_two_roads"
+      ],
+      "checks": [
+        "gate_at_breadth_one_is_the_support",
+        "one_mask_two_opposite_strongest_steps",
+        "one_mask_can_tell_the_strongest_step_to_one_who_knows_the_roads",
+        "example_with_one_strong_road_admits_only_the_other_step",
+        "best_potential_is_found_from_the_masks_alone_and_admits_only_the_strongest_as_level_and_as_unit",
+        "questions_for_the_best_level_are_counted_and_halve_the_range",
+        "sustained_mask_is_that_of_the_game_and_stays_open_while_the_level_is_spent",
+        "shown_mask_can_be_empty_although_nothing_is_lost",
+        "steps_with_a_renewed_level_are_bounded_by_an_exact_count",
+        "walks_with_a_renewed_level_end_with_all_but_a_step_of_it_open"
+      ],
+      "covers": "The 1024 graphs with unequal holdings at eight levels, the 960 of them in which something is held once more with holding counted in parts of the best potential, and the witnesses. The sustained gate against the game of losses on the 1024 graphs with equal holdings for levels 2 and 3, along every admitted walk. The search with an object that answers with masks alone, read from the words, that writes down every question and fails the check when it is asked for anything else, on all these graphs for the ceiling nine and for one between two whole numbers, and with a count of the questions on every seventh of them for three ceilings, on single steps for the ceilings from 1 to 32 with every answer that can occur, and for 2 to the power of 54 as a machine writes it with four holdings of sixteen and seventeen digits. The renewed level on every third of the graphs with unequal holdings, both gates, levels 2 and 4, breadth 1 and 2, each set of walks against one that is built from the definitions, 27 values of the bound, and three roads on which it is reached.",
+      "leaves": "Who may change a declared level in practice. That is a matter of authority, not of arithmetic."
+    },
+    {
+      "statement": "Theorem 7",
+      "says": "On every line, also when a former carrier returns, the working load equals the line total minus what former carriers have kept and nobody has brought back. The account of no bearer falls. The working load falls at a handover by what is kept beyond the charge of taking over and what the successor brings back, and never when a bearer takes over from itself.",
+      "model": [
+        "Ledger.hand_over",
+        "Ledger.trial",
+        "Ledger.charge",
+        "Ledger.account",
+        "Ledger.balanced",
+        "relief"
+      ],
+      "checks": [
+        "books_balance_exactly_when_the_working_load_is_the_line_total_minus_what_is_kept",
+        "register_says_of_every_handover_what_happened",
+        "books_and_closing_statements_can_only_be_read",
+        "every_number_is_entered_exactly",
+        "no_account_falls_while_every_successor_is_new",
+        "register_refuses_an_entry_out_of_order",
+        "register_refuses_an_amount_below_zero",
+        "working_load_falls_by_what_is_kept_beyond_the_takeover",
+        "account_table_of_the_paper_agrees_with_the_register",
+        "register_agrees_with_loads_counted_one_by_one",
+        "returning_bearer_opens_with_its_own_account_counted_once",
+        "amount_without_names_counts_only_the_overlap_that_the_books_show",
+        "return_is_refused_where_its_overlap_is_hidden_and_opens_elsewhere_as_high_as_any_course_allows",
+        "what_comes_from_outside_is_entered_apart_from_the_takeover",
+        "register_refuses_a_load_above_capacity",
+        "register_refuses_a_bearer_without_a_declared_capacity",
+        "refused_entry_leaves_the_books_as_they_were",
+        "trial_says_what_the_handover_enters_and_enters_nothing",
+        "passed_part_is_a_part_of_the_closing_load_and_an_empty_load_has_none"
+      ],
+      "covers": "108 runs of three handovers to new carriers with shares 0, 1/2 and 1. 15552 lines of three handovers, some with a load from outside, and 7776 lines of five among three bearers, in which every unit of load is an object of its own and every part of the books is compared. One line whose loads are written as machine decimals, compared with sums of fractions. Sixteen amounts that pass without names to a returning bearer, each against every division of it in halves, and six that pass from a load of three parts. Every line of up to three handovers among three bearers that begins with a load of two and on which whole amounts pass without names, with one unit of service of every later carrier or of every later one but the second, and a fourth handover of one unit where somebody is hidden. Each opening and each refusal is compared with all courses that the line can have taken. And 144 handovers from two states of the books that are tried, each compared with the same handover when it is entered. Every refusal of the register, also of a bearer that takes over from itself and where a second amount covers the fault, the books after six refusals, entries that go exactly as far as is allowed, two bearers of unequal capacity in both orders, five ways to change a closing statement or one of the two books of parts, three capacities that are no finite numbers, declared beforehand or later, an account under a name that nobody has declared, and the table of the text.",
+      "leaves": "Clause (e), which follows from (a) and from the capacity. Whether a part that is written down as kept did stay on the former carrier. That is a measurement. And whether the names written beside a part are true."
+    },
+    {
+      "statement": "Theorem 8",
+      "says": "When a unit of holding costs a unit of load, every line, also when a former carrier returns, holds its last closing load less its first opening load and the last preparation, plus, for every handover, what the former carrier keeps beyond its spending on heirs, beyond what is laid on the successor when it takes over and beyond what the successor brings back.",
+      "model": [
+        "line_holding"
+      ],
+      "checks": [
+        "line_holds_what_ancestors_keep_beyond_the_price_of_the_change"
+      ],
+      "covers": "1728 lines of three carriers on up to three bearers, with returns, half of them with a load from outside.",
+      "leaves": "The last sentence, for units of holding with another cost. It is in the Lean file."
+    },
+    {
+      "statement": "Theorem 9",
+      "says": "When every term costs at least a floor above zero, a finite stock of bearers serves a finite number of terms, in any order of service, so an endless line needs new bearers without end. The count of the model is reached when every term costs exactly the floor and nothing else is added to an account.",
+      "model": [
+        "stock_terms"
+      ],
+      "checks": [
+        "finite_stock_gives_a_counted_number_of_terms"
+      ],
+      "covers": "Every order of service for three stocks under three floors.",
+      "leaves": "Supply of new bearers from outside."
+    },
+    {
+      "statement": "Theorem 10",
+      "says": "For monotone rules the least line lasts as long as any line, and once the first carrier fits, the full load decides whether any line can be stuck. A shelter level is enough for an endless line. For whole loads, and for real loads with rules that are continuous from the left, it exists exactly when there is such a line. In general it may be missing, and for rational loads it may be missing although the rules are continuous from the left. Published thresholds of cell division are a case.",
+      "model": [
+        "least_line",
+        "is_shelter",
+        "no_dead_end",
+        "late_handover_rule",
+        "jump_rule",
+        "division_model_limit",
+        "rational_rule"
+      ],
+      "checks": [
+        "least_line_closes_as_low_as_it_may_and_lasts_as_long_as_any_line",
+        "shelter_levels_are_recognised_and_exist_exactly_for_an_endless_line",
+        "no_dead_end_is_decided_at_the_full_load",
+        "long_service_can_strand_a_successor_while_the_least_line_goes_on",
+        "rational_loads_can_leave_an_endless_line_without_a_shelter",
+        "rule_that_closes_below_its_opening_or_passes_more_than_there_is_gets_no_answer",
+        "jump_can_leave_an_endless_line_without_a_shelter",
+        "published_division_threshold_is_recovered"
+      ],
+      "covers": "Every pair of non-decreasing rules on whole loads up to four with three charges of taking over, against a search over all closing loads. Where no service fits, half of the rules write a load that nobody can bear and half that there is none. The least line is held against its rules load by load as well. The first example without a shelter at steps of 1/64. The second one, over the rational numbers, at every fraction up to the capacity with a denominator up to 40, where the closing load is computed once more in whole numbers, and its line once more in six whole units, with closing loads rounded down and rounded up. For cell division the threshold for seven shares, which the level a/(1+a) bears and none of 841 levels of a grid exceeds. A rule that writes the service in the place of the closing load and one that passes a load twice, neither of which gets an answer.",
+      "leaves": "Rules on real loads that are continuous from the left, for which the text and the Lean file give the proof. And whether a rule decreases somewhere, which the model does not test."
+    },
+    {
+      "statement": "Theorem 11",
+      "says": "With a constant share a, a constant least price c and a first carrier that fits, every line can be continued without end when c is at most (1 - a) C, and every line ends when c is above it. Above the boundary the excess bounds every line, and the number of carriers of the least line is explicit. An example above the boundary shows that the holding of the whole line depends on when its carriers close.",
+      "model": [
+        "share_line_endless",
+        "resting_load",
+        "share_line_carriers",
+        "latest_closing",
+        "dear_line",
+        "share_line_bound",
+        "whole_line_carriers"
+      ],
+      "checks": [
+        "boundary_is_what_a_full_carrier_does_not_pass",
+        "resting_load_leaves_exactly_the_price_and_is_approached_from_below",
+        "carriers_before_the_end_are_counted_exactly",
+        "latest_closing_load_is_the_last_that_a_successor_can_follow",
+        "late_handover_can_cost_the_line_most_of_its_holding",
+        "bound_of_every_line_is_counted_from_the_excess_over_the_boundary",
+        "what_passes_whole_ends_the_line_at_a_counted_carrier"
+      ],
+      "covers": "Nine prices, one of them zero, and four capacities. The bound, the last closing load and the carriers at share one are tried at the other eight. The carriers are counted for six shares from zero to nine tenths with up to six different first closing loads, and for share one by itself with up to seven. The bound is tried for all these shares with up to five, one of them above the capacity, where it is zero. The least line is followed carrier by carrier, as far as is needed to know that it does not end, and its first closing load need not contain the price of a whole generation. The last closing load that a successor can follow, for six shares above zero and three least loads. And the two lines of the example.",
+      "leaves": "Shares and prices that depend on the load, for which Theorem 10 speaks."
+    },
+    {
+      "statement": "Theorem 12",
+      "says": "Let the first carrier fit. When kinds do not mix and one service charges the least prices of all kinds at once, every line can be continued without end if every kind is inside its own boundary, and every line ends if one kind is not. A kind that passes whole and is charged with a floor ends every line after a counted number of carriers. When kinds mix by a matrix without an entry below zero, a weighted total that never shrinks in passing and grows by at least a fixed amount above zero in every generation bounds the line. If the next carrier can close at the least load whenever this fits, an endless line exists as soon as some load within the capacities is not exceeded by the first closing load nor by the least closing load that follows on it.",
+      "model": [
+        "kinds_endless",
+        "weighted_bound",
+        "kinds_shelter"
+      ],
+      "checks": [
+        "every_kind_of_load_must_stay_inside_its_own_boundary",
+        "weighted_bound_is_counted_exactly_and_no_mixing_line_escapes_it",
+        "weighted_bound_is_reached_when_both_kinds_end_at_one_carrier",
+        "kind_that_is_missing_from_one_of_the_lists_is_refused",
+        "shelters_for_mixing_kinds_are_recognised_and_never_left"
+      ],
+      "covers": "400 pairs of kinds, among them kinds without a price and kinds that pass whole. Every mixing matrix with entries 0, 1/2 and 1 that meets the premise for one of five weightings, under two sets of capacities and three first closing loads. 256 matrices with two first closing loads, each with every level of a grid, taken for a shelter or not. Fifty calls with a list that is shorter or longer than it has to be, in twenty-four of which the first kind settles the answer by itself, and two calls without any kind of load.",
+      "leaves": "A complete criterion for mixing kinds. The text claims none."
+    },
+    {
+      "statement": "Corollary 12.1",
+      "says": "The burden of a Unit that goes on passes whole. Charged with a floor against a finite capacity, it ends the line after a counted number of carriers, however light the wear of the carriers is.",
+      "model": [
+        "unit_line_carriers"
+      ],
+      "checks": [
+        "one_unit_ends_although_the_wear_of_its_carriers_does_not"
+      ],
+      "covers": "96 settings of a wear with four shares and two prices beside a burden with three floors, two first loads and two capacities, each line followed carrier by carrier.",
+      "leaves": "What belongs to the burden of a Unit and what to the wear of its carrier. The premise P2 says that the former passes whole, and P1 that its capacity is finite."
+    },
+    {
+      "statement": "Theorem 13",
+      "says": "With a constant share and constant least charges one capacity pays for both potentials. Heirs shown at the first handover are paid once, heirs kept ready for ever are paid in every generation. In both cases the first carrier has to fit. Equal plans give a rectangle.",
+      "model": [
+        "sustained_heirs",
+        "shown_heirs",
+        "kin_field",
+        "generation_price"
+      ],
+      "checks": [
+        "heirs_kept_ready_for_ever_are_paid_in_every_generation",
+        "heirs_shown_at_the_first_handover_are_paid_once",
+        "search_for_heirs_says_when_its_ceiling_is_too_low",
+        "heirs_shown_once_give_a_breadth_that_is_not_sustained",
+        "equal_plans_give_a_rectangle_of_width_and_length",
+        "tree_of_heirs_follows_every_declared_quantity",
+        "table_of_the_paper_agrees_with_the_model"
+      ],
+      "covers": "324 plans with a linear cost of heirs, a steeper one and one in which the first heir costs nothing, some of them at a price of zero, for the breadth that is shown and the breadth that is kept. For both a ceiling of the search that is itself the answer and one that is too low. The tree of nine heirs shown once, the plan with ten, whose first carrier cannot close, 576 trees of heirs in other settings, heir by heir and site by site, half of them with a number of heirs that changes from one generation to the next, six trees of up to five generations at whole and half levels, the table of the text.",
+      "leaves": "The cost of an heir in any real system."
+    },
+    {
+      "statement": "Theorem 14",
+      "says": "With fixed shares of division, a constant least price and a first carrier that fits, every line goes on, or some, or none, when an heir that does not fit ends its own line and no other. The lightest share decides whether some line can go on, the heaviest whether every line can. Equal halves have no middle regime. When a handover takes place only if each of its heirs can open, some line goes on exactly when the line of the lightest heir can and the heaviest heir can open at the greatest load that this line meets or tends to.",
+      "model": [
+        "division_verdict",
+        "division_endless_if_all_open"
+      ],
+      "checks": [
+        "unequal_division_opens_a_regime_where_only_some_lines_go_on",
+        "division_in_which_every_heir_has_to_open_can_end_a_line_sooner"
+      ],
+      "covers": "Three divisions in two, eight prices, two capacities, both orders of the heirs, wherever the price fits the capacity. The line of the lightest heir and the line of the heaviest are followed. For the stricter rule 384 settings with two or three heirs, in 96 of which the first carrier does not fit, each followed until a handover fails or sixty have taken place, one setting in which the opening of the heavier heir tends to the capacity and never exceeds it, and one in which it tends to a load that is greater than the capacity by 3 to the power of -65, so that the sixty-eighth handover fails. And four settings in which nothing is charged.",
+      "leaves": "Which division a living system uses, or why."
+    },
+    {
+      "statement": "Section 10",
+      "says": "When the closing load is divided and no part of it is passed twice, what closed carriers keep and what open carriers bear add up to everything ever laid on the kin. A part that several of these heirs have copied gives more.",
+      "model": [
+        "kin_accounts"
+      ],
+      "checks": [
+        "accounts_of_a_kin_are_right_for_a_divided_and_for_a_copied_load"
+      ],
+      "covers": "Four divisions in up to three heirs and two copied loads over four generations and before any carrier has closed, what was laid on the kin, what the open carriers bear and what the closed ones keep.",
+      "leaves": "Which loads of a real kin are divided and which are copied. And two heirs that take over the same part while another part stays, which the shares alone do not show and the model does not take."
+    },
+    {
+      "statement": "Theorem 15",
+      "says": "When a kin springs from one founder and every carrier has finitely many heirs, a kin with members in every generation contains a line that never ends. When one of them has infinitely many, this can fail.",
+      "model": [
+        "heirs_of_unequal_reach"
+      ],
+      "checks": [
+        "heir_number_n_heads_a_line_of_n_carriers"
+      ],
+      "covers": "The finite parts of the counterexample for 3, 5 and 8 heirs, the line of each heir by itself.",
+      "leaves": "The infinite statement itself, which rests on the proof."
+    },
+    {
+      "statement": "Section 11",
+      "says": "As far as wear and spares go, and if putting a spare away costs nothing, the conditions of Theorem 13(c) are enough for one witness and not necessary, because carriers can be prepared in batches and a spare can wait.",
+      "model": [
+        "batches_of_carriers"
+      ],
+      "checks": [
+        "carriers_can_be_prepared_in_batches"
+      ],
+      "covers": "The example of the text over two lives, one prepared carrier taken into service and one lost at every handover, while a spare waits at no cost. After them no spare is left, as before, and the opening load 4 comes back.",
+      "leaves": "The best way to prepare carriers. The text claims none."
+    },
+    {
+      "statement": "Proposition 16",
+      "says": "Whether the working load falls, whether the account of the carriers lets the line go on without end and whether the witness is carried are three independent answers. The own charge of a case is taken as the least one, for every later carrier too.",
+      "model": [
+        "handover_cases",
+        "handover_answers"
+      ],
+      "checks": [
+        "load_line_and_witness_are_answered_rightly_and_separately"
+      ],
+      "covers": "The eight handovers of the proof, which give all combinations, and 384 other cases, each answer computed for its own case. Where a carrier would close or open above its capacity there is no handover and no answer.",
+      "leaves": "Any test of the witness. The model takes that answer as given, and the proof names the two histories that differ in it."
+    },
+    {
+      "statement": "Theorem 17",
+      "says": "With whole loads, bounded capacities and finitely many types, when a handover depends on the type and the opening load alone, the deletion of dead ends decides from which type and opening load a line can go on for ever.",
+      "model": [
+        "surviving_nodes"
+      ],
+      "checks": [
+        "dead_end_deletion_finds_the_nodes_from_which_a_line_never_ends"
+      ],
+      "covers": "13108 graphs on four nodes, against a search for cycles and against walks that visit more nodes than there are.",
+      "leaves": "Loads that are not multiples of a unit, and whether type and load tell all that a handover depends on. And bearers that return."
+    },
+    {
+      "statement": "Theorem 18",
+      "says": "With intervals instead of values, for a first carrier that fits the least capacity, the verdict is endless, ends, or undecided. It is undecided exactly when both outcomes occur for constant values inside the intervals. The service of the next carrier is a part of the price, so the model takes the load at which this carrier can close as an interval too, and it asks whether it fits. Where the line ends, the bound of Theorem 11(b) at the first of the two settings holds for all values. An interval that begins with its greater value is refused.",
+      "model": [
+        "interval_verdict",
+        "opposite_settings",
+        "share_line_bound"
+      ],
+      "checks": [
+        "interval_verdict_is_silent_exactly_when_both_ends_occur_and_names_a_setting_for_each",
+        "interval_with_exchanged_ends_is_refused",
+        "interval_verdict_survives_change_from_generation_to_generation"
+      ],
+      "covers": "216 boxes of settings, in half of which the price can be zero, each with ten loads at which the next carrier can close. Five are known, from one that fits everywhere to one that fits no capacity. Of two only the ends are known. Three move with the price, because the whole price is service. The two settings to report stand beside every undecided verdict, and the bound at the first of them beside every line that ends. Each of the four intervals with its ends exchanged. Every load that extreme shares and prices can bring about in six generations of a certified case, held against the least capacity, and the least line of a refuted case, held against the bound.",
+      "leaves": "The honesty of the intervals."
+    },
+    {
+      "statement": "Section 13",
+      "says": "The model computes in fractions. A number that a machine writes with a point is taken as the fraction that it is exactly, and no function rounds. What is no finite number raises an error and gets no answer. An endless closing load that a rule writes and an endless closure number are the exceptions, since they say something. An amount below zero gets no answer either, nor a share above one, nor a zero by which something would have to be divided. A level has to be above zero where it is declared and where ways that reach it are counted. A count is taken however it is written, as long as it is whole, and a breadth and the heirs that a generation of a plan prepares are at least one. True and False are no numbers, and only they say yes and no. A question behind a history that the field does not contain raises an error as well. Several things are taken from a tuple or a list, and names whose order says nothing from a set as well. Any other form raises an error. A handover in several kinds of load is entered in the register of every kind or in none.",
+      "model": [
+        "Field",
+        "Field.reservoir",
+        "Field.support",
+        "Field.closure_number",
+        "Field.disjoint_number",
+        "Field.sustained",
+        "Field.gate",
+        "Field.renewed_walks",
+        "renewed_steps_bound",
+        "best_from_profile",
+        "field_of_graph",
+        "strongest_level",
+        "holding_ceiling",
+        "Ledger",
+        "Ledger.open_first",
+        "Ledger.charge",
+        "Ledger.hand_over",
+        "relief",
+        "line_holding",
+        "stock_terms",
+        "least_line",
+        "is_shelter",
+        "no_dead_end",
+        "generation_price",
+        "share_line_endless",
+        "resting_load",
+        "share_line_carriers",
+        "latest_closing",
+        "whole_line_carriers",
+        "share_line_bound",
+        "unit_line_carriers",
+        "kinds_endless",
+        "kinds_shelter",
+        "weighted_bound",
+        "shown_heirs",
+        "sustained_heirs",
+        "kin_field",
+        "division_verdict",
+        "division_endless_if_all_open",
+        "kin_accounts",
+        "interval_verdict",
+        "opposite_settings",
+        "division_model_limit",
+        "handover_answers",
+        "jump_rule",
+        "late_handover_rule",
+        "hand_over_in_every_kind",
+        "rational_rule",
+        "surviving_nodes",
+        "roads"
+      ],
+      "checks": [
+        "handover_in_several_kinds_is_entered_in_every_register_or_in_none",
+        "count_is_taken_however_it_is_written",
+        "every_number_is_used_as_it_is_given",
+        "nothing_is_said_behind_a_history_that_the_field_does_not_contain",
+        "number_outside_its_bounds_gets_no_answer",
+        "numbers_of_a_machine_are_taken_as_the_fractions_that_they_are",
+        "several_things_are_taken_from_a_tuple_or_a_list_and_from_no_other_form",
+        "yes_and_no_are_taken_as_true_and_false_alone",
+        "what_is_no_finite_number_gets_no_answer"
+      ],
+      "covers": "Every function that takes a load, a holding, a level, a share or a price. 55 questions with 64 sets of numbers whose sums and products a machine rounds, each answer compared with the answer to the same numbers as fractions and to the same numbers from another package, with which nobody can compute, while a fraction refuses to become a number of the machine, to be rounded or to have its denominator limited. Whole division stays open, because the counts need it. No answer contains a number of the machine but the one without end. The same 55 questions at 84 settings, at nearly all of which their answers turn. Every one of the 352 numbers of these settings is changed by 10 to the power of -40 in both directions, and every answer, a refusal included, is compared with one that is computed without the model. For each number of a question there is a setting at which this change alone makes another answer. And 81 questions in which every number in turn is replaced by what is no number, by what has no end and by its negative, and twenty-three questions about a count, which is replaced in the same way. The same 81 questions with a zero, with a two, with True and with two numbers below zero in every place, one of these close to zero, and the twenty-three questions about a count with a zero, with True and with one below zero. Wherever a question then has no answer, the check says beforehand why. The number is below zero and no level that is asked for, it is a share above one, something would be divided by it, it is a level that is declared or counted up to, it is a count that has to be at least one, or it does not go with the other numbers. The 40 places of a share are also asked with one, which has no answer where a resting load is needed or an interval would begin with its greater value, and with two more numbers above it. The twenty-three questions about a count with ten written in seven other ways, as text, as a fraction, as a decimal number, as a number of the machine and as one of another package, and with ten and a half in two ways, which has no answer. A plan without a generation, which has none either. 28 questions with 56 places at which the model takes several things, each of them once more in a list, from an iterator, in a dict, in a set, as a text and as bytes. Four questions that are answered yes or no with four things that are neither. The parts that pass at a handover stand under frozen sets of names alone, and a string or a tuple is refused there. Fifteen questions, at least one to every function of a field that takes a word or a history, behind four histories that a field does not contain and behind four that it does, and walks from a state that a graph does not contain. A handover in two kinds with 169 pairs of loads below, at and above the capacity, and in three kinds with four sets of loads in all their orders, each against the same handover entered in one register alone. An entry holds one, two or three numbers there, in a tuple with two kinds and in a list with three. Twenty-two calls that no register can read, among them the registers and the entries in other forms, a string in the place of an entry, a kind without a register or an entry of its own, and registers with another carrier in service.",
+      "leaves": "A rule that brings machine numbers of its own and computes with them. And counts, of steps, carriers, heirs and generations, for which only a few numbers are tried."
+    },
+    {
+      "statement": "Section 15",
+      "says": "The map names every numbered statement of the paper in its order and every check that ran exactly once. Its other records belong to whole sections. Where a record has checks, they call the functions of the model that it lists, and none if it lists none, apart from what the examples of the README call. The numbers of several examples in the text are those of the model, and the fields of the examples have the words, the holdings and the sites that the paper describes. What was tried with two kinds of load, two heirs or a short chain is answered in the same way for more of them, wherever they stand.",
+      "model": [
+        "kinds_endless",
+        "kinds_shelter",
+        "weighted_bound",
+        "division_verdict",
+        "division_endless_if_all_open",
+        "surviving_nodes",
+        "Field.closure_number",
+        "Ledger.hand_over",
+        "mirrored_pair",
+        "entrances_to_two_roads",
+        "handover_cases",
+        "batches_of_carriers",
+        "dear_line",
+        "late_handover_rule",
+        "jump_rule",
+        "least_line",
+        "share_line_carriers",
+        "roads",
+        "roads_with_dead_end",
+        "one_road",
+        "forked_after",
+        "three_in_order",
+        "bridge_then_roads",
+        "step_then_two_roads",
+        "one_door_two_names",
+        "wide_then_narrow",
+        "one_strong_many_middle",
+        "heirs_of_unequal_reach"
+      ],
+      "checks": [
+        "longer_lists_and_chains_are_answered_like_short_ones",
+        "examples_are_the_fields_that_the_paper_describes",
+        "examples_of_the_text_carry_the_numbers_of_the_model",
+        "map_of_statements_fits_the_paper_the_model_and_the_checks_that_ran"
+      ],
+      "covers": "Three kinds of load with the one that ends the line in each of the three places and with none, their weighted bound in three orders, three heirs in every order at four prices and, where each of them has to open, at two, a chain of twelve nodes under two sets of names and before a loop, six roads of two sites each, and a part that four bearers have carried before the first of them returns. The settings and results of examples in Sections 5, 7 and 11, each as a phrase that stands once in the text. The fields of the examples in Sections 3, 4, 5 and 10, word by word and site by site. The names of the statements against the headings of the paper, the names of the checks in both directions, and, for every record that has checks, observed while the checks run, that each of its functions of model.py is called by one of them and that each of them calls one of these functions, or none where the record names none. A call that only the model makes does not count. Definition 4 has no check of its own and is the only one, and this check does not ask about itself.",
+      "leaves": "Whether the wording of a record matches the paper, whether its checks belong to its statement and whether they make use of what a function returns. That is for a reader. And that the cost of new carriers is the same for every number above one, which is tried up to ninety-eight."
+    },
+    {
+      "statement": "Section 15, the README",
+      "says": "The examples of the README give the answers that stand below them.",
+      "model": [],
+      "checks": [
+        "examples_of_the_readme_give_the_answers_that_it_prints"
+      ],
+      "covers": "All 16 lines that begin with the prompt of Python, run one after another in one session.",
+      "leaves": "The sentences around the examples. That is for a reader."
+    },
+    {
+      "statement": "Section 15, the runners",
+      "says": "The runner of the checks takes no word, --first or --list and refuses everything else, and the runner of the breaks refuses a name that no check has. The two modules are found beside the runner, also when Python runs isolated and does not look there, and are read from their texts in every run. A check that makes another number of comparisons than it declares fails. A check has passed only when it has come to its end, the last one included. A run without a check has failed, and so has one that lacks a check that this map names or that cannot read the map. A check that could not run is not reported as a comparison that failed. A message is cut openly, its words stand in one order in every run, and what is said of an error does not name the folder of the run. The runner of the breaks starts only when the package itself is green. It believes only a run that came to its last line, whose records follow the list of the checks without a gap, in which every passed check has compared something, and whose counts and exit code agree with them.",
+      "model": [],
+      "checks": [
+        "runners_refuse_what_is_not_one_of_their_commands",
+        "modules_are_found_here_and_read_from_their_texts_in_every_run",
+        "runner_tells_a_crash_from_a_failed_comparison_in_words_that_every_run_prints_alike",
+        "run_that_has_lost_a_check_has_failed_and_says_why",
+        "check_that_makes_another_number_of_comparisons_than_it_declares_has_failed",
+        "verdict_on_a_break_needs_a_finished_run_whose_lines_agree_and_its_message_is_cut_openly"
+      ],
+      "covers": "Three calls, with both words at once, with an unknown word and with a word given twice, a call of the other runner with a name in a foreign letter, a start of Python in its isolated mode, one run of a failed comparison and three crashes, one at a file that is missing, one inside the question whether an entry is refused and one at an assertion inside the code, a message with a letter outside ASCII that is cut, a message with a set of ten letters, the error of a script in a folder of its own under a shell that asks for coloured errors, the end of a message of three hundred letters and of one with a letter more, one run with all its checks, one that has lost a check, one that has none, one that is held against this map and one whose map cannot be read, a check that makes one comparison and declares one, none or two, and 26 outputs of a run, 22 of which hold no verdict. The number of comparisons is compared at the end of every check.",
+      "leaves": "It says nothing about a statement of the paper, so it names nothing of the model."
+    }
+  ]
+}
