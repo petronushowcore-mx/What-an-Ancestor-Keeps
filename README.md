@@ -12,6 +12,8 @@ Version 0.1 of 30 December 2026 was published too early. This version replaces i
 
 This is one work of the Navigational Cybernetics 2.5 corpus. It takes its premises from the Axiomatic Core NC2.5 v2.1, DOI 10.17605/OSF.IO/NHTC5. It is also published at [petronus.eu](https://petronus.eu/blog/what-an-ancestor-keeps/).
 
+It is continued by *Name the Level and the Price of Forever*, which asks how anybody can know that such a line never ends, and how many answers it costs to find out. That work is published on [GitHub](https://github.com/petronushowcore-mx/Name-the-Level) and at [petronus.eu](https://petronus.eu/blog/name-the-level/).
+
 The paper divides the load of a closing carrier into a part that its successor takes over and a part that the former carrier keeps, and follows what this division does to a line of carriers. It keeps apart two potentials of a field of admissible continuations, that of one trajectory and that of the whole bundle, and shows where one stock pays for both.
 
 ### New in version 0.2
